@@ -6,7 +6,7 @@ environments:
   - name: prod
     branch: main
     domain: dtg.sportomatics.com
-    server: khl.sportomatics.com
+    server: main
     platform: vps-docker
     internal: 127.0.0.1:3003
     note: контейнер gtd-landing из docker-compose.yml, env из .env.local на сервере; путь клона на сервере в репозитории не указан
