@@ -162,3 +162,7 @@ const data: MyRouteResponse = await response.json();
 - Production-ready with multiple deployment options
 - Comprehensive UI component library included
 - Type-safe API communication via shared interfaces
+
+## Правила
+
+- Справка `project.yaml` в корне репозитория (формат - SPEC.md проекта health, раздел 14; ее читает панель health). Задача, которая меняет окружения, домены, деплой и то, что автодеплой не делает, базы, Telegram-ботов, расписания, workflows CI или внешние зависимости, в том же коммите обновляет `project.yaml`. Секретов в файле нет: бот - по имени, база - по названию. В итоговой строке задачи указывать, обновлен ли `project.yaml`.

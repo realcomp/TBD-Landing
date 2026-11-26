@@ -1,0 +1,33 @@
+version: 1
+name: TBD-Landing
+summary: Лендинг DTG Studio с формой листа ожидания (React SPA + Express, Supabase, письма через Resend)
+status: active
+environments:
+  - name: prod
+    branch: main
+    domain: dtg.sportomatics.com
+    server: khl.sportomatics.com
+    platform: vps-docker
+    internal: 127.0.0.1:3003
+    note: контейнер gtd-landing из docker-compose.yml, env из .env.local на сервере; путь клона на сервере в репозитории не указан
+deploy:
+  method: manual
+  trigger: вручную на сервере - docker compose up -d --build (автодеплоя и CI в репозитории нет)
+  rollback: вручную - пересобрать контейнер с предыдущего коммита
+  manual:
+    - git pull и docker compose up -d --build на сервере
+    - переменные в .env.local на сервере (SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY, APP_URL, ADMIN_NOTIFICATION_EMAIL)
+    - схема таблицы waiting_list в Supabase - миграций в репозитории нет, правится вручную
+    - nginx на сервере - проксирование домена на 127.0.0.1:3003 и TLS (конфиг вне репозитория)
+    - домен отправителя dtg.sportomatics.com в Resend (DNS-записи)
+data:
+  - kind: supabase
+    name: waiting_list
+    where: проект Supabase из SUPABASE_URL
+    note: таблица листа ожидания
+depends_on: [Supabase, Resend]
+docs:
+  - title: План уведомлений администратора
+    path: docs/admin-notifications-plan.md
+  - title: Предрелизный аудит
+    path: docs/prelaunch-audit.md
